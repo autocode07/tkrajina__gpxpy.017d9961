@@ -1116,7 +1116,7 @@ class GPXTrackSegment:
         return [(distance / from_start_to_end) if from_start_to_end else 0
                 for distance in distances]
 
-    def get_duration(self) -> Optional[float]:
+    def get_duration(self) ->Optional[float]:
         """
         Calculates duration or track segment
 
@@ -1125,27 +1125,13 @@ class GPXTrackSegment:
         duration: float
             Duration in seconds
         """
-        if not self.points or len(self.points) < 2:
-            return 0.0
-
-        # Search for start:
-        first = self.points[0]
-        if not first.time:
-            first = self.points[1]
-
-        last = self.points[-1]
-        if not last.time:
-            last = self.points[-2]
-
-        if not last.time or not first.time:
-            log.debug('Can\'t find time')
+        time_bounds = self.get_time_bounds()
+    
+        if time_bounds.start_time is None or time_bounds.end_time is None:
             return None
-
-        if last.time < first.time:
-            log.debug('Not enough time data')
-            return None
-
-        return mod_utils.total_seconds(last.time - first.time)
+    
+        time_delta = time_bounds.end_time - time_bounds.start_time
+        return mod_utils.total_seconds(time_delta)
 
     def get_uphill_downhill(self) -> UphillDownhill:
         """
