@@ -18,7 +18,8 @@ from . import gpx as mod_gpx
 
 __version__ = '1.6.2'
 
-def parse(xml_or_file: Union[AnyStr, IO[str]], version: Optional[str] = None) -> mod_gpx.GPX:
+def parse(xml_or_file: Union[AnyStr, IO[str]], version: Optional[str]=None
+    ) ->mod_gpx.GPX:
     """
     Parse xml (string) or file object. This is just an wrapper for
     GPXParser.parse() function.
@@ -31,9 +32,5 @@ def parse(xml_or_file: Union[AnyStr, IO[str]], version: Optional[str] = None) ->
     version may be '1.0', '1.1' or None (then it will be read from the gpx
     xml node if possible, if not then version 1.0 will be used).
     """
-
-    from . import parser as mod_parser
-
-    parser = mod_parser.GPXParser(xml_or_file)
-
-    return parser.parse(version)
+    parser = mod_gpx.GPXParser()
+    return parser.parse(xml_or_file, version=version)
