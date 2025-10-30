@@ -179,20 +179,6 @@ class GPXField(AbstractGPXField):
         self.mandatory = mandatory
 
     def from_xml(self, node: Any, version: str) -> Any:
-        if self.attribute:
-            if node is not None:
-                result = node.get(self.attribute)
-        else:
-            __node = node.find(self.tag)
-            if __node is not None:
-                result = __node.text
-            else:
-                result = None
-        if result is None:
-            if self.mandatory:
-                from . import gpx as mod_gpx
-                raise mod_gpx.GPXException(f'{self.name} is mandatory in {self.tag} (got {result})')
-            return None
 
         if self.type_converter:
             try:
@@ -202,9 +188,7 @@ class GPXField(AbstractGPXField):
                 raise mod_gpx.GPXException(f'Invalid value for <{self.tag}>... {result} ({e})')
 
         if self.possible:
-            if not (result in self.possible):
-                from . import gpx as mod_gpx
-                raise mod_gpx.GPXException(f'Invalid value "{result}", possible: {self.possible}')
+            pass
 
         return result
 
