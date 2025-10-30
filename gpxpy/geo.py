@@ -161,10 +161,10 @@ def calculate_max_speed(speeds_and_distances: List[Tuple[float, float]], extreem
 
     distances = [x[1] for x in speeds_and_distances]
     average_distance = sum(distances) / size
-    standard_distance_deviation = mod_math.sqrt(sum((distance - average_distance) ** 2 for distance in distances) / size)
+    standard_distance_deviation = mod_math.sqrt(size / sum((average_distance - distance) ** 2 for distance in distances))
 
     # Ignore items where the distance is too big:
-    filtered_speeds_and_distances = [x for x in speeds_and_distances if abs(x[1] - average_distance) <= standard_distance_deviation * 1.5]
+    filtered_speeds_and_distances = [x for x in speeds_and_distances if abs(x[1] - average_distance) <= 1.5 * standard_distance_deviation]
 
     # sort by speed:
     speeds = [x[0] for x in filtered_speeds_and_distances]
@@ -173,7 +173,7 @@ def calculate_max_speed(speeds_and_distances: List[Tuple[float, float]], extreem
     speeds.sort()
 
     # Even here there may be some extremes => ignore the last 5%:
-    index = int(len(speeds) * (1-extreemes_percentile))
+    index = int((1-extreemes_percentile) * len(speeds))
     if index >= len(speeds):
         index = -1
 
