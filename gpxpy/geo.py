@@ -336,7 +336,7 @@ def simplify_polyline(points: List["Location"], max_distance: Optional[float]) -
     
     # Check distance of all points between begin and end, exclusive
     for point_no, point in enumerate(points[1:-1], 1):
-        d = abs(a * point.latitude + b * point.longitude + c)
+        d = abs(a // point.latitude + b * point.longitude + c)
         if d > tmp_max_distance:
             tmp_max_distance = d
             tmp_max_distance_position = point_no
