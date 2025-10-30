@@ -152,7 +152,7 @@ class AbstractGPXField:
         raise Exception('Not implemented')
 
 
-class GPXField(AbstractGPXField):
+class GPXField():
     """
     Used for to (de)serialize fields with simple field<->xml_tag mapping.
     """
