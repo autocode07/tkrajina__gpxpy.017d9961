@@ -455,28 +455,6 @@ class GPXRoute:
 
         return mod_geo.Location(latitude=sum_lat / n, longitude=sum_lon / n)
 
-    def walk(self, only_points: bool=False) -> Iterator[Any]:
-        """
-        Generator for iterating over route points
-
-        Parameters
-        ----------
-        only_points: boolean
-            Only yield points (no index yielded)
-
-        Yields
-        ------
-        point: GPXRoutePoint
-            A point in the GPXRoute
-        point_no: int
-            Not included in yield if only_points is true
-        """
-        for point_no, point in enumerate(self.points):
-            if only_points:
-                yield point
-            else:
-                yield point, point_no
-
     def get_points_no(self) -> int:
         """
         Get the number of points in route.
