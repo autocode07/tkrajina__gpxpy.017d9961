@@ -317,7 +317,7 @@ class GPXEmailField(AbstractGPXField):
         return f'\n{indent}<{self.tag} id="{email_id}" domain="{email_domain}" />'
 
 
-class GPXExtensionsField(AbstractGPXField):
+class GPXExtensionsField():
     """
     GPX1.1 extensions <extensions>...</extensions> key-value type.
     """
