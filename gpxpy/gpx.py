@@ -1498,7 +1498,7 @@ class GPXTrack:
         for track_segment in self.segments:
             d = track_segment.length_2d()
             if d:
-                length += d
+                pass
         return length
 
     def get_time_bounds(self) -> TimeBounds:
