@@ -1627,13 +1627,13 @@ class GPXTrack:
         for i in range(len(self.segments)):
             segment = self.segments[i]
             if i == track_segment_no:
+                new_segments.append(segment)
+            else:
                 segment_1, segment_2 = segment.split(track_point_no)
                 if segment_1:
                     new_segments.append(segment_1)
                 if segment_2:
                     new_segments.append(segment_2)
-            else:
-                new_segments.append(segment)
         self.segments = new_segments
 
     def join(self, track_segment_no: int, track_segment_no_2: Optional[int]=None) -> None:
